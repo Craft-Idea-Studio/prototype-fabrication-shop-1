@@ -1,0 +1,686 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TotalTrade Solutions | Complete Home &amp; Trade Solutions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#45362f",
+                        "on-secondary-fixed-variant": "#474646",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "background": "#1c110b",
+                        "tertiary-fixed": "#cde5ff",
+                        "inverse-on-surface": "#3c2d26",
+                        "primary-container": "#f97316",
+                        "on-tertiary-fixed": "#001d32",
+                        "on-surface": "#f6ded3",
+                        "primary": "#ffb690",
+                        "primary-fixed-dim": "#ffb690",
+                        "secondary-fixed": "#e5e2e1",
+                        "tertiary-fixed-dim": "#93ccff",
+                        "secondary": "#c8c6c5",
+                        "on-primary-fixed-variant": "#783200",
+                        "on-tertiary-container": "#003554",
+                        "on-error": "#690005",
+                        "inverse-primary": "#9d4300",
+                        "on-primary-container": "#582200",
+                        "on-primary-fixed": "#341100",
+                        "surface-tint": "#ffb690",
+                        "on-secondary": "#313030",
+                        "on-background": "#f6ded3",
+                        "surface-container-high": "#352720",
+                        "tertiary-container": "#00a2f4",
+                        "surface-container-low": "#251913",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#1c110b",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "outline": "#a78b7d",
+                        "tertiary": "#93ccff",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#40322a",
+                        "on-tertiary-fixed-variant": "#004b74",
+                        "on-primary": "#552100",
+                        "surface": "#1c110b",
+                        "outline-variant": "#584237",
+                        "secondary-container": "#4a4949",
+                        "on-surface-variant": "#e0c0b1",
+                        "on-secondary-container": "#bab8b7",
+                        "surface-container-highest": "#40322a",
+                        "surface-container": "#291d16",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#ffdbca",
+                        "surface-container-lowest": "#160c06",
+                        "inverse-surface": "#f6ded3",
+                        "on-tertiary": "#003351"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "container-max": "1280px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-lg-mobile": ["Bebas Neue"],
+                        "headline-md": ["Bebas Neue"],
+                        "display-xl": ["Bebas Neue"],
+                        "headline-lg": ["Bebas Neue"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["36px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "36px", "fontWeight": "400"}],
+                        "display-xl": ["80px", {"lineHeight": "80px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(28, 17, 11, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(167, 139, 125, 0.1);
+        }
+        .scrim-bottom {
+            background: linear-gradient(transparent, rgba(22, 12, 6, 0.9));
+        }
+        .reveal-up { opacity: 0; transform: translateY(30px); }
+        body { background-color: #1c110b; color: #f6ded3; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1c110b; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 4px; }
+        *:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-white">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md transition-all duration-300 ease-in-out border-b border-outline-variant/30">
+<div class="flex justify-between items-center px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<a href="index.html" class="font-headline-md text-headline-md text-on-surface tracking-wider no-underline">TotalTrade Solutions</a>
+
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex gap-8 items-center" aria-label="Main navigation">
+<ul class="flex gap-8 items-center list-none m-0 p-0">
+<li><a href="index.html" class="font-label-bold text-label-bold text-primary-container border-b-2 border-primary-container pb-1 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm" aria-current="page">Home</a></li>
+<li><a href="about.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">About</a></li>
+<li><a href="Services.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">Services</a></li>
+<li><a href="project.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">Projects</a></li>
+<li><a href="why_choose.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">Why Choose Us</a></li>
+<li><a href="contact.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">Contact</a></li>
+<li><a href="prototype.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">Prototype</a></li>
+</ul>
+</nav>
+
+<div class="flex items-center gap-4">
+<button class="hidden md:block bg-primary-container text-white font-label-bold text-label-bold px-6 py-2 rounded-xl hover:scale-105 transition-transform duration-200 shadow-lg focus-visible:outline-2 focus-visible:outline-white focus-visible:outline focus-visible:outline-offset-2">
+                Request a Free Quote
+            </button>
+
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface p-2" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-controls="mobile-menu" aria-expanded="false" id="menu-toggle">
+<span class="material-symbols-outlined" id="menu-icon">menu</span>
+</button>
+</div>
+</div>
+
+<!-- Mobile Navigation Overlay -->
+<div id="mobile-menu" class="hidden md:hidden bg-surface-container-high border-t border-outline-variant/30 px-margin-mobile py-6" aria-hidden="true">
+<nav class="flex flex-col gap-4" aria-label="Main navigation">
+<div class="flex justify-end">
+<button class="text-on-surface p-2 -mr-2 -mt-2" onclick="toggleMobileMenu()" aria-label="Close navigation menu">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<ul class="flex flex-col gap-4 list-none m-0 p-0">
+<li><a href="index.html" class="font-label-bold text-label-bold text-primary-container focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm" aria-current="page">Home</a></li>
+<li><a href="about.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">About</a></li>
+<li><a href="Services.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">Services</a></li>
+<li><a href="project.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">Projects</a></li>
+<li><a href="why_choose.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">Why Choose Us</a></li>
+<li><a href="contact.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">Contact</a></li>
+<li><a href="prototype.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">Prototype</a></li>
+</ul>
+<button class="bg-primary-container text-white font-label-bold text-label-bold px-6 py-3 rounded-xl mt-4 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline focus-visible:outline-offset-2" aria-label="Request a Free Quote">
+                Request a Free Quote
+            </button>
+</nav>
+</div>
+</header>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-40" data-alt="A cinematic, high-contrast photograph of a professional multi-trade worker wearing high-visibility gear and a hard hat, standing confidently on a modern construction site at dusk. Warm golden hour light highlights the industrial surroundings of steel beams and heavy machinery. The atmosphere is professional and authoritative, utilizing deep shadows and vibrant orange highlights to match a premium industrial brand identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDyfupYIbApComeqsmZabTqT-B93D__mjI2DYMd69qJRmg9JSFQKIaQNcl_NXWQYGX6ZiWO9GFJ7YuzC--PMPuYWMGrh60M8YN6R87uXNHVpW3em-ZlcrTpZntJlDdfsFmBtKoM_WVeoecGdtGtKmwqh7aG0fMmdSw-HP3Xl6vE_DWIyMvvgV9ZdOM9IId7S64E-i3T15sF-wwIeZ-3oBbVQXJY7uHmMsdXRLfDlelBm9vv7yQ28S5omceGHe-0pGa2B7WfGY7TIoM')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="max-w-3xl reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<p class="font-label-bold text-label-bold text-primary-container uppercase tracking-widest mb-4">One Team. Every Trade.</p>
+<h1 class="font-display-xl text-[64px] md:text-display-xl text-on-surface mb-6 leading-tight">
+                        COMPLETE HOME &amp; <span class="text-primary-container">TRADE SOLUTIONS</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">
+                        Reliable experts delivering welding, plumbing, carpentry, electrical installation, maintenance, and repair services for homes and businesses. Built for today, engineered for tomorrow.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary-container text-on-primary-container font-label-bold text-label-bold px-8 py-4 rounded-xl hover:scale-105 transition-transform flex items-center justify-center gap-2 uppercase">
+                            Get Free Estimate <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border border-outline text-on-surface font-label-bold text-label-bold px-8 py-4 rounded-xl hover:bg-surface-variant transition-colors flex items-center justify-center gap-2 uppercase">
+                            View Services
+                        </button>
+</div>
+<!-- Trust Badges -->
+<div class="mt-16 flex flex-wrap gap-8 items-center opacity-60">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Licensed &amp; Insured</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">workspace_premium</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Quality Guaranteed</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">schedule</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Fast Response</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section (Bento Grid) -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">OUR PROFESSIONAL SERVICES</h2>
+<div class="w-24 h-1 bg-primary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Service Card Template -->
+<div class="glass-panel p-8 rounded-xl hover:border-primary-container transition-all duration-300 group cursor-pointer reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6 group-hover:scale-110 transition-transform">bolt</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 uppercase">Electrical</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Expert wiring, panel upgrades, and safety inspections for all property types.</p>
+<a class="text-primary-container font-label-bold text-label-bold inline-flex items-center gap-2 uppercase hover:gap-4 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+<div class="glass-panel p-8 rounded-xl hover:border-primary-container transition-all duration-300 group cursor-pointer reveal-up" style="animation-delay: 100ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6 group-hover:scale-110 transition-transform">plumbing</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 uppercase">Plumbing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Full-scale plumbing solutions from leak repairs to complete pipe installations.</p>
+<a class="text-primary-container font-label-bold text-label-bold inline-flex items-center gap-2 uppercase hover:gap-4 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+<div class="glass-panel p-8 rounded-xl hover:border-primary-container transition-all duration-300 group cursor-pointer reveal-up" style="animation-delay: 200ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6 group-hover:scale-110 transition-transform">precision_manufacturing</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 uppercase">Welding</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Precision metal fabrication and on-site welding for structural integrity.</p>
+<a class="text-primary-container font-label-bold text-label-bold inline-flex items-center gap-2 uppercase hover:gap-4 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+<div class="glass-panel p-8 rounded-xl hover:border-primary-container transition-all duration-300 group cursor-pointer reveal-up" style="animation-delay: 300ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6 group-hover:scale-110 transition-transform">carpenter</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 uppercase">Carpentry</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Custom framing, cabinetry, and structural wood repairs for residential projects.</p>
+<a class="text-primary-container font-label-bold text-label-bold inline-flex items-center gap-2 uppercase hover:gap-4 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+<!-- Additional Services -->
+<div class="glass-panel p-8 rounded-xl hover:border-primary-container transition-all duration-300 group cursor-pointer reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6 group-hover:scale-110 transition-transform">construction</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 uppercase">Repairs</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">General maintenance and rapid repair services to keep your facility running.</p>
+<a class="text-primary-container font-label-bold text-label-bold inline-flex items-center gap-2 uppercase hover:gap-4 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+<div class="glass-panel p-8 rounded-xl hover:border-primary-container transition-all duration-300 group cursor-pointer reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6 group-hover:scale-110 transition-transform">home_repair_service</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 uppercase">Renovation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Complete property overhaul and space transformation from floor to ceiling.</p>
+<a class="text-primary-container font-label-bold text-label-bold inline-flex items-center gap-2 uppercase hover:gap-4 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+<div class="glass-panel p-8 rounded-xl hover:border-primary-container transition-all duration-300 group cursor-pointer reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6 group-hover:scale-110 transition-transform">domain</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 uppercase">Commercial</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Specialized trade services for large-scale offices and industrial facilities.</p>
+<a class="text-primary-container font-label-bold text-label-bold inline-flex items-center gap-2 uppercase hover:gap-4 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+<div class="glass-panel p-8 rounded-xl hover:border-primary-container transition-all duration-300 group cursor-pointer reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6 group-hover:scale-110 transition-transform">verified_user</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 uppercase">Preventive</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Scheduled maintenance checks to identify issues before they become costly.</p>
+<a class="text-primary-container font-label-bold text-label-bold inline-flex items-center gap-2 uppercase hover:gap-4 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-24">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="relative reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<div class="aspect-square rounded-xl overflow-hidden border border-outline/20">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="A high-resolution, professional action shot of two trade specialists, one a welder in protective gear and the other a plumber, working collaboratively on a complex industrial piping project. The lighting is focused and dramatic, highlighting the texture of the materials and the precision of their tools. The overall color scheme emphasizes dark charcoal surfaces and vibrant orange sparks, reflecting the TotalTrade Solutions premium brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHu6jbut3YdpwzXhRtzecNFplKGlQx7BrybRKCpCZzreYIhmLCse2C4a0MkRM77kMP1Tdhn5nYflavz0CnG6rHrNVYam6IWmpWf9gGyNRYwFtJjJbtfXjz0wF_hnQAI41P6OOwrTBd0vF-6IftkwgTe-bZ1aAB-MD8rkVQqQW5rStjadxvHvi2Kor4-kKQCnJihvAsqVHj2uWyp3FZ5J86_aVjx5vT3pZ0qtWNA8a1bYISdax5H06CIoJzvZPeERr5F5yL86htyyw">
+</div>
+<div class="absolute -bottom-6 -right-6 glass-panel p-8 rounded-xl hidden md:block">
+<span class="font-display-xl text-primary-container block leading-none">10+</span>
+<span class="font-label-bold text-on-surface uppercase tracking-widest">Years of Trust</span>
+</div>
+</div>
+<div class="reveal-up" style="animation-delay: 200ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-8">WHY CHOOSE <span class="text-primary-container">TOTALTRADE?</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                        We are more than just a contractor. We are your dedicated multi-trade partner, ensuring every aspect of your project is handled by certified specialists.
+                    </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<h4 class="font-label-bold text-on-surface uppercase">Highly Skilled</h4>
+<p class="font-label-sm text-on-surface-variant">Vetted &amp; certified experts.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<h4 class="font-label-bold text-on-surface uppercase">Affordable</h4>
+<p class="font-label-sm text-on-surface-variant">Competitive, transparent pricing.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<h4 class="font-label-bold text-on-surface uppercase">Fast Response</h4>
+<p class="font-label-sm text-on-surface-variant">Available for urgent repairs.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<h4 class="font-label-bold text-on-surface uppercase">Fully Licensed</h4>
+<p class="font-label-sm text-on-surface-variant">Compliant with all regulations.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Statistics Section -->
+<section class="py-20 bg-surface-container">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter text-center">
+<div class="reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-5xl mb-4">analytics</span>
+<div class="font-display-xl text-on-surface" data-counter="200">200+</div>
+<div class="font-label-bold text-on-surface-variant uppercase">Projects Done</div>
+</div>
+<div class="reveal-up" style="animation-delay: 100ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-5xl mb-4">sentiment_very_satisfied</span>
+<div class="font-display-xl text-on-surface" data-counter="150">150+</div>
+<div class="font-label-bold text-on-surface-variant uppercase">Happy Clients</div>
+</div>
+<div class="reveal-up" style="animation-delay: 200ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-5xl mb-4">history</span>
+<div class="font-display-xl text-on-surface" data-counter="10">10+</div>
+<div class="font-label-bold text-on-surface-variant uppercase">Years Experience</div>
+</div>
+<div class="reveal-up" style="animation-delay: 300ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<span class="material-symbols-outlined text-primary-container text-5xl mb-4">thumb_up</span>
+<div class="font-display-xl text-on-surface" data-counter="100">100%</div>
+<div class="font-label-bold text-on-surface-variant uppercase">Satisfaction</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Projects -->
+<section class="py-24">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-16 reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<div>
+<p class="font-label-bold text-primary-container uppercase tracking-widest mb-2">Our Portfolio</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface uppercase">Featured Projects</h2>
+</div>
+<a class="hidden md:flex font-label-bold text-on-surface border border-outline px-6 py-2 rounded-xl hover:bg-surface-variant transition-all items-center gap-2 uppercase" href="#">
+                        View All Projects <span class="material-symbols-outlined">grid_view</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Project Card -->
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden cursor-pointer reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A close-up view of a high-end residential electrical panel installation, showing perfectly organized and color-coded wires. The lighting is crisp and clear, highlighting the professional craftsmanship and attention to detail. Dark industrial shadows and warm copper/orange wire reflections dominate the frame, aligning with the brand's sophisticated multi-trade identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM_v_sMu9619HGdi2wM30jfkDDdfOebx21RH1mMiTxxDKWnOrapodpJqah_7EwrSiUkCMcmuBa47UzPDxp54xacPBcyC35jlDR5Ik9JnO0EqBACJj5x7ZVxiOQ5nacSAAmeUyemtMeGm3ENSn7GFB_lirTZJGdCS_5ybJHAo13ujxpTfhIE6iy2aMGM7ma0pyw_o8OmwR85k24nc2FKH5AUEoyaio7Pz-H-SXle55ecLTR1hAXN2q8YGEJK_sM1NzgvX53bN7s4o8">
+<div class="absolute inset-0 scrim-bottom opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+<p class="font-label-sm text-primary-container uppercase mb-2">Residential Electrical</p>
+<h4 class="font-headline-md text-on-surface uppercase">Smart Home Overhaul</h4>
+</div>
+</div>
+<!-- Repeat for 6 projects -->
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden cursor-pointer reveal-up" style="animation-delay: 100ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A wide-angle interior shot of a sleek, modern commercial kitchen being renovated. Focus is on the intricate copper plumbing network visible through open walls. The scene is illuminated by work lights that create long shadows and bright metallic highlights. The image style is gritty yet polished, fitting for a professional trade solutions provider." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEvwxm7UxgiHpeMtjqEDZ2ObhqRenpf_0Gdk1pkr0ElWVc2VehNlVcxH9O1HpPSEaH7vU6wM5A5qU_Cu4QXc_4J0py3tZeEewqDYu0QG0F4qU1Hl-EijRZE_Gqo00lCVgR_eXDoJNJ8XsC_8N7v86TN-iK2BIj1xWdBkexHHji-rE-4BgsEghi30jrv3cxPrbD4eFMzEG144CAXPAwB-foUhFzJhBo3wyb1ZV8MPhkc3FuDcYjNQ0X82N0DzC_AVsodKPFI8BqAgI">
+<div class="absolute inset-0 scrim-bottom opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+<p class="font-label-sm text-primary-container uppercase mb-2">Commercial Plumbing</p>
+<h4 class="font-headline-md text-on-surface uppercase">Metro Plaza Kitchens</h4>
+</div>
+</div>
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden cursor-pointer reveal-up" style="animation-delay: 200ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A detailed shot of a heavy-duty steel gate being welded, with sparks flying in a controlled environment. The welder is seen in silhouette against the bright orange arc. The background is a dark, organized workshop with tools on shadows. The aesthetic is industrial-premium, focusing on the grit and precision of the trade." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS2fSUCTPtcvOP-occ2pD1zSs4j2fBuMMqeUy2OV5kNCyqlVW4tP4lHpFMceQPWjnXqtJuCg_OESZNBDJOAXv9NXVVc4mwaY_cCosFI78Z9-9El8FmEMB5r9InCgcNPQpNfbAWpV66paI6LBFZ7LZrdrNMeGRcNwtjMzLuGrYqnn_LAuoTiBt7wLytD24RIIS6vqzB6Clf0gIlnIYhORqLyfA-UaBRUFnt_T5BNSmHRD8NmQgT7fBPuWMEONfPHBz4qg8mjZvONAY">
+<div class="absolute inset-0 scrim-bottom opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+<p class="font-label-sm text-primary-container uppercase mb-2">Steel Fabrication</p>
+<h4 class="font-headline-md text-on-surface uppercase">Industrial Security Gate</h4>
+</div>
+</div>
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden cursor-pointer reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="An expansive view of an office renovation project featuring custom carpentry wall panels and integrated lighting. The workspace is modern and minimalist, with a deep charcoal color palette. High-quality materials like walnut wood and brushed steel are prominent, showcasing the professional finish of the TotalTrade carpentry team." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVxWOXcJUYTAvg2ExkihoNntpTY9ashHZtYQt-ftqfiA8N5SKHPhrGXGk2iWU4cGBePNU9sq41znCEmToCZyg4nmRMB6rjHgnhg-tFik_FrJAQeJLlV7_XWvLJ3CBZ6aCxhyHHTIppdiCtHmj0zzef4l6N5PgB1Ax13G0uhKQyE05vgeQPnYZIuj4W1aaKUHvnLkoWmRo8IZpK3_NDWFxS0g7UNDTcv10oMtQrma7NPL21PsbSogSIyF2jLPq8maNSJnDZx7fRc3Y">
+<div class="absolute inset-0 scrim-bottom opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+<p class="font-label-sm text-primary-container uppercase mb-2">Office Renovation</p>
+<h4 class="font-headline-md text-on-surface uppercase">HQ Executive Suite</h4>
+</div>
+</div>
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden cursor-pointer reveal-up" style="animation-delay: 100ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A close-up of custom wood cabinetry being installed in a luxury bathroom. The focus is on the tight joinery and the rich texture of the wood. The room is dark-toned with warm LED accent lighting that highlights the precision of the carpentry. The overall look is premium, reflecting high-end craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPvDW4UncxrL0jr_1bYQq00_SosTzuZR5VO0YedCgg-YNO7RqsG8m4BmvgSoc8zPNvnkCgn7WIYemkmCaKco9nFyjC_HohKtNpnpxBOoA-M-Pcrwq463KxFfWQjuKzn5pB7ERPSTO4d7DpF7-OoB6MKM7-E4hY96qY_crVtZccTTL40Y88zOaUMHecIWlhHvJXYcuAqrya-D2ElQEagZiPxxxU_fL_T3fE4f2oxHi5kEppyaF2GJyf8tnWVnVfdQp3KH7O5THHicg">
+<div class="absolute inset-0 scrim-bottom opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+<p class="font-label-sm text-primary-container uppercase mb-2">Carpentry</p>
+<h4 class="font-headline-md text-on-surface uppercase">Luxury Bath Fittings</h4>
+</div>
+</div>
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden cursor-pointer reveal-up" style="animation-delay: 200ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A massive industrial welding project in a factory setting, showing large steel columns being joined. The scale is impressive, with a team of professionals visible in the distance. The environment is industrial-chic, characterized by deep blacks, cool steel grays, and the intense orange glow of welding equipment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIyM0p2_1n3ajsQTyRHEXzqDmgiK6CnrbnX7IBG1vFc99bJllOy3VryekbvtKH6KS3v5Yacrt4q6sKEQmyjsQA1N1Eh23Rd2PQSbmzzWmgRrszSMEv85B-YAado7tIQ1kEu_gJT9kXTBSLo-H4zqliX8yI--BqNF6o2RZi73ab4Y_0NRrFpEyep6kvGTR92lsBt8YLeQ6HE3T6mqsZXkiK8kPLaJLgxj3Ywm5FSDCwPlVvoMGNN6vwIi6qEraZDeViWErf-uXfJPk">
+<div class="absolute inset-0 scrim-bottom opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+<p class="font-label-sm text-primary-container uppercase mb-2">Industrial Welding</p>
+<h4 class="font-headline-md text-on-surface uppercase">Warehouse Framework</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-16 reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">HOW WE WORK</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="font-display-xl text-primary-container text-3xl">01</span>
+</div>
+<h4 class="font-headline-md text-on-surface mb-2 uppercase">Consultation</h4>
+<p class="font-body-md text-on-surface-variant">We discuss your needs and define project scope.</p>
+</div>
+<div class="reveal-up" style="animation-delay: 100ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="font-display-xl text-primary-container text-3xl">02</span>
+</div>
+<h4 class="font-headline-md text-on-surface mb-2 uppercase">Inspection</h4>
+<p class="font-body-md text-on-surface-variant">On-site assessment by trade specialists.</p>
+</div>
+<div class="reveal-up" style="animation-delay: 200ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="font-display-xl text-primary-container text-3xl">03</span>
+</div>
+<h4 class="font-headline-md text-on-surface mb-2 uppercase">Service</h4>
+<p class="font-body-md text-on-surface-variant">Professional execution of the agreed trades.</p>
+</div>
+<div class="reveal-up" style="animation-delay: 300ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="font-display-xl text-primary-container text-3xl">04</span>
+</div>
+<h4 class="font-headline-md text-on-surface mb-2 uppercase">Quality Check</h4>
+<p class="font-body-md text-on-surface-variant">Final walkthrough to ensure 100% satisfaction.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<span class="material-symbols-outlined text-primary-container text-6xl mb-8" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<div class="max-w-4xl mx-auto reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<p class="font-headline-md text-on-surface italic mb-8">
+                        "TotalTrade Solutions exceeded our expectations on every level. Their team was professional, responsive, and delivered exceptional quality—on time and within budget. We look forward to building with them again."
+                    </p>
+<div class="flex items-center justify-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male property developer, dressed in a clean business-casual outfit. He has a friendly and trustworthy expression. The background is a blurred office environment with warm, high-end lighting. The image style is professional and matches a corporate trade service aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvA_ppN_iN-suTNJe7IelMHKQ58R-ti3jBS4AOMFbVKiRH89hF0zcXohnXJnx82D8XMPQWxDHQClPYMZH48FhD21OaRkxzKFYD38GMDtBWkmm7UD5Xh2sUqkpv4M6mITiUG1O2xonXro4ti7EXYo-liH-OZAKwW0xSYQIIZ1SvHaz8Q7tO2vRbyLWRARMCVBpzHhcahP7nFi8zhTdCzwwBCyKjMPM4WrADsCegW1pnq1oaNRUTKnv7vRs7AQPPIoHkOR8jTwjqfU8">
+</div>
+<div class="text-left">
+<h5 class="font-label-bold text-on-surface uppercase">James Anderson</h5>
+<p class="font-label-sm text-primary-container uppercase">Project Manager, MetroBuild</p>
+</div>
+</div>
+<div class="flex justify-center mt-6 gap-1">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Orange CTA Banner -->
+<section class="py-20 bg-primary-container">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-center md:text-left reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<h2 class="font-headline-lg text-on-primary-container uppercase mb-2">Need Reliable Trade Professionals?</h2>
+<p class="font-body-lg text-on-primary-fixed">Your vision, our expert hands. Let's start your project today.</p>
+</div>
+<button class="bg-surface-container-lowest text-on-surface font-label-bold text-label-bold px-12 py-5 rounded-xl hover:scale-105 transition-transform uppercase reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+                    Get Your Free Quote Today
+                </button>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24" id="contact">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<div class="reveal-up" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<p class="font-label-bold text-primary-container uppercase tracking-widest mb-4">Get in Touch</p>
+<h2 class="font-display-xl text-on-surface mb-8">LET'S BUILD SOMETHING GREAT</h2>
+<div class="space-y-6 mb-12">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container">call</span>
+<span class="font-body-lg">(512) 555-0198</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container">mail</span>
+<span class="font-body-lg">info@totaltrade.com</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container">location_on</span>
+<span class="font-body-lg">1000 Trade Way, Austin, TX 78701</span>
+</div>
+</div>
+<!-- Map Placeholder -->
+<div class="h-64 rounded-xl overflow-hidden border border-outline/20">
+<div class="w-full h-full bg-cover bg-center grayscale contrast-125" data-location="Austin, Texas" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhuWtOssXxpOqxVhhjky7Sf6E9MC4fP58wPeBekP1crU04H-eadWNDmas6Wk6J-xjn0XRpCLiJUEfM38Eq3Dya6KpaJZdvKk2ZWygUkG_JIcH8DPEDOKZNpSefgS7ypznYVMHX3f-_8JpPzutDf4parzxB1KVEjiE8t4yGky6_30QTsqDcii5xzNY3vThYF5qQH_UYYbbS4dP1wIgPIDSvM0J13pbjm_gsL9rpDmvLU3dZjuEgdDe76PX9ZeIFVhsRVdC2ozkLTfQ')"></div>
+</div>
+</div>
+<div class="glass-panel p-10 rounded-xl reveal-up" style="animation-delay: 200ms; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-sm text-outline uppercase tracking-wider">Full Name</label>
+<input class="w-full bg-surface-container-high border-b-2 border-outline/30 focus:border-primary-container text-on-surface outline-none px-4 py-3 rounded-t-lg transition-colors" type="text">
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-outline uppercase tracking-wider">Email Address</label>
+<input class="w-full bg-surface-container-high border-b-2 border-outline/30 focus:border-primary-container text-on-surface outline-none px-4 py-3 rounded-t-lg transition-colors" type="email">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-sm text-outline uppercase tracking-wider">Phone Number</label>
+<input class="w-full bg-surface-container-high border-b-2 border-outline/30 focus:border-primary-container text-on-surface outline-none px-4 py-3 rounded-t-lg transition-colors" type="tel">
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-outline uppercase tracking-wider">Service Required</label>
+<select class="w-full bg-surface-container-high border-b-2 border-outline/30 focus:border-primary-container text-on-surface outline-none px-4 py-3 rounded-t-lg transition-colors">
+<option>Select Trade</option>
+<option>Electrical</option>
+<option>Plumbing</option>
+<option>Welding</option>
+<option>Carpentry</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-outline uppercase tracking-wider">Project Details</label>
+<textarea class="w-full bg-surface-container-high border-b-2 border-outline/30 focus:border-primary-container text-on-surface outline-none px-4 py-3 rounded-t-lg transition-colors" rows="4"></textarea>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-label-bold text-label-bold py-5 rounded-xl hover:scale-[1.02] transition-transform uppercase flex items-center justify-center gap-2">
+                                Send Message <span class="material-symbols-outlined">send</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full pt-24 pb-12 mt-24">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<div class="font-headline-lg text-headline-lg text-primary-container mb-6">TOTALTRADE</div>
+<p class="text-on-surface-variant font-body-md mb-6">Leading multi-trade solutions provider delivering high-quality infrastructure with a focus on safety, integrity, and performance.</p>
+<div class="flex gap-4"><a class="text-on-surface hover:text-primary-container transition-colors" href="#" aria-label="Facebook"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a class="text-on-surface hover:text-primary-container transition-colors" href="#" aria-label="Instagram"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a class="text-on-surface hover:text-primary-container transition-colors" href="#" aria-label="LinkedIn"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a class="text-on-surface hover:text-primary-container transition-colors" href="#" aria-label="YouTube"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface uppercase mb-6">Services</h4>
+<ul class="space-y-4">
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Electrical &amp; Energy</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Plumbing &amp; Water</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Steel &amp; Welding</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Custom Carpentry</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Commercial Maintenance</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface uppercase mb-6">Company</h4>
+<ul class="space-y-4">
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">About Us</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Projects</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Safety Standards</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Careers</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface uppercase mb-6">Newsletter</h4>
+<p class="text-sm text-on-surface-variant mb-4">Stay updated on our latest projects and trade innovations.</p>
+<div class="flex">
+<input class="bg-surface border-0 rounded-l-lg w-full focus:ring-1 focus:ring-primary-container text-on-surface" placeholder="Email Address" type="email">
+<button class="bg-primary-container px-4 rounded-r-lg"><span class="material-symbols-outlined">send</span></button>
+</div>
+</div>
+</div>
+<div class="border-t border-outline/10 mt-16 pt-8 text-center px-margin-desktop max-w-container-max mx-auto">
+<p class="text-sm text-on-surface-variant">© 2024 TotalTrade Solutions. All rights reserved. Made by: <a class="text-primary-container hover:underline transition-colors" href="https://sites.google.com/view/craft-ideas-studio/home" target="_blank">Craft Idea's Studio</a>.</p>
+</div>
+</footer>
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const toggle = document.getElementById('menu-toggle');
+            const icon = document.getElementById('menu-icon');
+            const isOpen = !menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            menu.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+            toggle.setAttribute('aria-expanded', !isOpen);
+            icon.textContent = isOpen ? 'menu' : 'close';
+        }
+
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Scroll reveals
+        document.querySelectorAll('.reveal-up').forEach((el) => {
+            gsap.to(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+        });
+
+        // Sticky nav transition
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('glass-panel');
+                header.classList.remove('bg-surface/10');
+            } else {
+                header.classList.remove('glass-panel');
+                header.classList.add('bg-surface/10');
+            }
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('[data-counter]');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-counter');
+            let count = 0;
+            const update = () => {
+                const increment = target / 100;
+                const suffix = counter.innerText.includes('%') ? '%' : '+';
+                if(count < target) {
+                    count += increment;
+                    counter.innerText = Math.ceil(count) + suffix;
+                    setTimeout(update, 20);
+                } else {
+                    counter.innerText = target + suffix;
+                }
+            };
+            
+            ScrollTrigger.create({
+                trigger: counter,
+                start: "top 90%",
+                onEnter: update
+            });
+        });
+    </script>
+
+</body></html>

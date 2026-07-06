@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en" class="dark" style=""><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#582200",
+                        "on-secondary-fixed-variant": "#474646",
+                        "on-secondary-container": "#bab8b7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "primary-container": "#f97316",
+                        "surface-container": "#291d16",
+                        "on-surface": "#f6ded3",
+                        "on-error-container": "#ffdad6",
+                        "background": "#1c110b",
+                        "tertiary-fixed": "#cde5ff",
+                        "surface-container-highest": "#40322a",
+                        "on-secondary": "#313030",
+                        "on-error": "#690005",
+                        "primary": "#ffb690",
+                        "surface-container-low": "#251913",
+                        "primary-fixed-dim": "#ffb690",
+                        "tertiary": "#93ccff",
+                        "on-surface-variant": "#e0c0b1",
+                        "tertiary-container": "#00a2f4",
+                        "on-background": "#f6ded3",
+                        "surface-container-lowest": "#160c06",
+                        "outline-variant": "#584237",
+                        "on-primary": "#552100",
+                        "surface-bright": "#45362f",
+                        "inverse-primary": "#9d4300",
+                        "on-primary-fixed-variant": "#783200",
+                        "on-primary-fixed": "#341100",
+                        "surface": "#1c110b",
+                        "on-tertiary-container": "#003554",
+                        "on-tertiary": "#003351",
+                        "outline": "#a78b7d",
+                        "error": "#ffb4ab",
+                        "secondary": "#c8c6c5",
+                        "on-tertiary-fixed-variant": "#004b74",
+                        "on-tertiary-fixed": "#001d32",
+                        "surface-variant": "#40322a",
+                        "secondary-container": "#4a4949",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-dim": "#1c110b",
+                        "inverse-surface": "#f6ded3",
+                        "surface-container-high": "#352720",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#93ccff",
+                        "surface-tint": "#ffb690",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "inverse-on-surface": "#3c2d26",
+                        "primary-fixed": "#ffdbca"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Bebas Neue"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Bebas Neue"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Bebas Neue"],
+                        "label-bold": ["Inter"],
+                        "display-xl": ["Bebas Neue"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["36px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "36px", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-xl": ["80px", {"lineHeight": "80px", "letterSpacing": "0.02em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    }catch(_e){}</script><style>*:focus-visible{outline:2px solid #f97316;outline-offset:2px}</style><meta charset="utf-8"></head><body class="bg-background text-on-surface font-body-md industrial-grid">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md transition-all duration-300 ease-in-out border-b border-outline-variant/30">
+<div class="flex justify-between items-center px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md text-on-surface tracking-wider">TotalTrade Solutions</div>
+
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex gap-8 items-center" aria-label="Main navigation">
+<ul class="flex gap-8 items-center list-none m-0 p-0">
+<li><a href="index.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">Home</a></li>
+<li><a href="about.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">About</a></li>
+<li><a href="Services.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">Services</a></li>
+<li><a href="project.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">Projects</a></li>
+<li><a href="why_choose.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">Why Choose Us</a></li>
+<li><a href="contact.html" class="font-label-bold text-label-bold text-primary-container border-b-2 border-primary-container pb-1 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm" aria-current="page">Contact</a></li>
+<li><a href="prototype.html" class="font-label-bold text-label-bold text-on-surface hover:text-primary-container transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-4 rounded-sm">Prototype</a></li>
+</ul>
+</nav>
+
+<div class="flex items-center gap-4">
+<button class="hidden md:block bg-primary-container text-white font-label-bold text-label-bold px-6 py-2 rounded-xl hover:scale-105 transition-transform duration-200 shadow-lg focus-visible:outline-2 focus-visible:outline-white focus-visible:outline focus-visible:outline-offset-2">
+                Request a Free Quote
+            </button>
+
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface p-2" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-controls="mobile-menu" aria-expanded="false" id="menu-toggle">
+<span class="material-symbols-outlined" id="menu-icon">menu</span>
+</button>
+</div>
+</div>
+
+<!-- Mobile Navigation Overlay -->
+<div id="mobile-menu" class="hidden md:hidden bg-surface-container-high border-t border-outline-variant/30 px-margin-mobile py-6" aria-hidden="true">
+<nav class="flex flex-col gap-4" aria-label="Main navigation">
+<div class="flex justify-end">
+<button class="text-on-surface p-2 -mr-2 -mt-2" onclick="toggleMobileMenu()" aria-label="Close navigation menu">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<ul class="flex flex-col gap-4 list-none m-0 p-0">
+<li><a href="index.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">Home</a></li>
+<li><a href="about.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">About</a></li>
+<li><a href="Services.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">Services</a></li>
+<li><a href="project.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">Projects</a></li>
+<li><a href="why_choose.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">Why Choose Us</a></li>
+<li><a href="contact.html" class="font-label-bold text-label-bold text-primary-container focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm" aria-current="page">Contact</a></li>
+<li><a href="prototype.html" class="font-label-bold text-label-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline focus-visible:outline-offset-2 rounded-sm hover:text-primary-container transition-colors">Prototype</a></li>
+</ul>
+<button class="bg-primary-container text-white font-label-bold text-label-bold px-6 py-3 rounded-xl mt-4 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline focus-visible:outline-offset-2">
+                Request a Free Quote
+            </button>
+</nav>
+</div>
+</header>
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Emergency Banner -->
+<div class="mb-16 bg-error-container border-l-8 border-primary-container p-8 flex flex-col md:flex-row items-center justify-between gap-6 rounded-xl animate-pulse">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-on-error-container" data-original-icon="emergency_home">emergency_home</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-error-container">24/7 EMERGENCY HOTLINE</h2>
+<p class="font-body-md text-on-error-container opacity-90">Critical electrical, plumbing, or HVAC failure? Our rapid response team is standing by.</p>
+</div>
+</div>
+<a href="tel:1800-TRADES" class="bg-primary-container text-on-primary-container px-8 py-4 rounded-lg font-headline-md text-headline-md hover:bg-on-surface transition-colors">
+                CALL 1-800-TRADES
+            </a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Column: Info & Map -->
+<div class="lg:col-span-5 space-y-12">
+<section>
+<h1 class="font-display-xl text-display-xl mb-6 text-primary-container">Get In Touch</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                        Whether you're planning a multi-million dollar industrial build or need urgent facility maintenance, TotalTrade provides precision-driven multi-trade solutions.
+                    </p>
+</section>
+<!-- Detailed Contact Cards -->
+<div class="grid grid-cols-1 gap-4">
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/30 group hover:border-primary-container transition-colors">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary-container" data-original-icon="location_on">location_on</span>
+<div>
+<p class="font-label-bold text-label-bold text-outline uppercase">Global Headquarters</p>
+<p class="font-body-md text-on-surface mt-1">Industrial Precinct Alpha, Suite 400<br>Chicago, IL 60601</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/30 group hover:border-primary-container transition-colors">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary-container">mail</span>
+<div>
+<p class="font-label-bold text-label-bold text-outline uppercase">Direct Inquiry</p>
+<p class="font-body-md text-on-surface mt-1">info@totaltrade-solutions.com</p>
+<p class="font-label-sm text-label-sm text-outline mt-1">Avg response time: 2 hours</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/30 group hover:border-primary-container transition-colors">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary-container">call</span>
+<div>
+<p class="font-label-bold text-label-bold text-outline uppercase">Regional Support</p>
+<p class="font-body-md text-on-surface mt-1">+1 (312) 555-0198</p>
+<p class="font-label-sm text-label-sm text-outline mt-1">Mon - Fri: 7:00 AM - 6:00 PM CST</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Large Interactive Map Placeholder -->
+<div class="relative h-80 rounded-xl overflow-hidden border border-outline-variant shadow-2xl group">
+<div class="absolute inset-0 bg-surface-container-lowest" data-location="Chicago">
+<img class="w-full h-full object-cover grayscale brightness-50 opacity-80 group-hover:scale-110 transition-transform duration-700" data-alt="A sophisticated dark-themed architectural map of a city center with industrial accents, glowing orange map pins for TotalTrade Solutions offices, and a modern UI overlay showing coordinates and high-tech telemetry. The style is a sleek charcoal black digital display with high contrast and precision-rendered streets." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARoeiVEd4N5bRT_Z88vRIzEtAaVOummMDUcw8u2Oys3lHLW6Aq33_Dhb6sStGiRu8nnMoK1J-nHldR2whkcBWZirwMuBSMh1UzCsdXeRvUx05N0AdPqxJVAiYZPS1yasrGhZtTj3QzR5CwEYWqxg_6AAUpSG3PPCGNOfSyOAH_B33v2iCjGnoxk4SczDWS4jDIuuFrmc284wg1C-QFUDi6S7XsF2eWy_mCzenT4cerJ7wklk-huo5jsG5_N6iFAiuHwrDOFiAsF-Y">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+<div class="absolute bottom-6 left-6 glass-panel p-4 rounded-lg">
+<p class="font-label-bold text-label-bold text-primary-container">VIEW FULL GRID COORDINATES</p>
+</div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center animate-bounce shadow-lg shadow-primary-container/40">
+<span class="material-symbols-outlined text-on-primary-container">location_on</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Advanced Form & Calendar -->
+<div class="lg:col-span-7 space-y-8">
+<div class="glass-panel p-8 md:p-12 rounded-xl shadow-2xl">
+<h3 class="font-headline-lg text-headline-lg mb-8">Project Specifications</h3>
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="relative group">
+<label class="font-label-sm text-label-sm text-outline block mb-2 uppercase tracking-widest">Full Name</label>
+<input class="w-full bg-surface-container-high border-0 border-b-2 border-outline-variant py-3 px-0 focus:border-primary-container bg-transparent transition-all" placeholder="Enter name..." type="text">
+</div>
+<div class="relative">
+<label class="font-label-sm text-label-sm text-outline block mb-2 uppercase tracking-widest">Company Domain</label>
+<input class="w-full bg-surface-container-high border-0 border-b-2 border-outline-variant py-3 px-0 focus:border-primary-container bg-transparent transition-all" placeholder="Enter company..." type="text">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="relative">
+<label class="font-label-sm text-label-sm text-outline block mb-2 uppercase tracking-widest">Primary Service</label>
+<select class="w-full bg-transparent border-0 border-b-2 border-outline-variant py-3 px-0 focus:border-primary-container transition-all text-on-surface">
+<option class="bg-surface-container-highest">Industrial Electrical</option>
+<option class="bg-surface-container-highest">Commercial Plumbing</option>
+<option class="bg-surface-container-highest">HVAC / Climate Systems</option>
+<option class="bg-surface-container-highest">Smart Facility Automation</option>
+<option class="bg-surface-container-highest">Other Trade Consultation</option>
+</select>
+</div>
+<div class="relative">
+<label class="font-label-sm text-label-sm text-outline block mb-2 uppercase tracking-widest">Budget Tier</label>
+<select class="w-full bg-transparent border-0 border-b-2 border-outline-variant py-3 px-0 focus:border-primary-container transition-all text-on-surface">
+<option class="bg-surface-container-highest">Under $50k</option>
+<option class="bg-surface-container-highest">$50k - $250k</option>
+<option class="bg-surface-container-highest">$250k - $1M</option>
+<option class="bg-surface-container-highest">$1M+</option>
+</select>
+</div>
+</div>
+<div class="relative">
+<label class="font-label-sm text-label-sm text-outline block mb-2 uppercase tracking-widest">Project Timeline &amp; Scope</label>
+<textarea class="w-full bg-transparent border-0 border-b-2 border-outline-variant py-3 px-0 focus:border-primary-container transition-all" placeholder="Describe your trade requirements in detail..." rows="4"></textarea>
+</div>
+<!-- Image Upload Placeholder -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-8 text-center hover:border-primary-container transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-primary-container mb-2">cloud_upload</span>
+<p class="font-label-bold text-label-bold text-outline group-hover:text-on-surface">Upload Blueprints or Site Photos</p>
+<p class="font-label-sm text-label-sm text-outline opacity-60">PDF, PNG, JPG (Max 50MB)</p>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-5 rounded-lg font-headline-md text-headline-md uppercase tracking-wider hover:scale-[1.02] active:scale-[0.98] transition-transform shadow-xl shadow-primary-container/20" type="submit">
+                            Initialize Consultation
+                        </button>
+</form>
+</div>
+<!-- Booking Preview -->
+<div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/20">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-md text-headline-md">Scheduling Preview</h4>
+<div class="flex items-center gap-2 text-primary-container">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-bold text-label-bold uppercase">Open Availability</span>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-2 mb-4">
+<div class="text-center font-label-sm text-outline">M</div>
+<div class="text-center font-label-sm text-outline">T</div>
+<div class="text-center font-label-sm text-outline">W</div>
+<div class="text-center font-label-sm text-outline">T</div>
+<div class="text-center font-label-sm text-outline">F</div>
+<div class="text-center font-label-sm text-outline">S</div>
+<div class="text-center font-label-sm text-outline">S</div>
+<!-- Calendar visual mock -->
+<div class="aspect-square bg-surface-container-highest rounded flex items-center justify-center text-outline-variant">1</div>
+<div class="aspect-square bg-surface-container-highest rounded flex items-center justify-center text-outline-variant">2</div>
+<div class="aspect-square bg-primary-container/20 border border-primary-container rounded flex items-center justify-center text-primary-container font-bold">3</div>
+<div class="aspect-square bg-primary-container rounded flex items-center justify-center text-on-primary-container font-bold">4</div>
+<div class="aspect-square bg-primary-container/20 border border-primary-container rounded flex items-center justify-center text-primary-container font-bold">5</div>
+<div class="aspect-square bg-surface-container-highest rounded flex items-center justify-center text-outline-variant">6</div>
+<div class="aspect-square bg-surface-container-highest rounded flex items-center justify-center text-outline-variant">7</div>
+</div>
+<p class="font-label-sm text-label-sm text-outline text-center">Selected: October 4th — Trade Consultation at 10:00 AM CST</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full pt-24 pb-12 mt-24">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<div class="font-headline-lg text-headline-lg text-primary-container mb-6">TOTALTRADE</div>
+<p class="text-on-surface-variant font-body-md mb-6">Mastering the complex synergy of modern trade infrastructure.</p>
+<div class="flex gap-4"><a class="text-on-surface hover:text-primary-container transition-colors" href="#" aria-label="Facebook"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a class="text-on-surface hover:text-primary-container transition-colors" href="#" aria-label="Instagram"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a class="text-on-surface hover:text-primary-container transition-colors" href="#" aria-label="LinkedIn"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a class="text-on-surface hover:text-primary-container transition-colors" href="#" aria-label="YouTube"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface uppercase mb-6">Navigation</h4>
+<ul class="space-y-4">
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Services</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Projects</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Safety Protocols</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface uppercase mb-6">Legal &amp; Privacy</h4>
+<ul class="space-y-4">
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Privacy Policy</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Terms of Service</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Accreditations</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Disclaimer</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface uppercase mb-6">Newsletter</h4>
+<p class="text-sm text-on-surface-variant mb-4">Get industrial insights and project updates.</p>
+<div class="flex">
+<input class="bg-surface border-0 rounded-l-lg w-full focus:ring-1 focus:ring-primary-container text-on-surface" placeholder="Email Address" type="email">
+<button class="bg-primary-container px-4 rounded-r-lg"><span class="material-symbols-outlined">send</span></button>
+</div>
+</div>
+</div>
+<div class="border-t border-outline/10 mt-16 pt-8 text-center px-margin-desktop max-w-container-max mx-auto">
+<p class="text-sm text-on-surface-variant">© 2024 TotalTrade Solutions. All rights reserved. Made by: <a class="text-primary-container hover:underline transition-colors" href="https://sites.google.com/view/craft-ideas-studio/home" target="_blank">Craft Idea's Studio</a>.</p>
+</div>
+</footer>
+<script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const toggle = document.getElementById('menu-toggle');
+            const icon = document.getElementById('menu-icon');
+            const isOpen = !menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            menu.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+            toggle.setAttribute('aria-expanded', !isOpen);
+            icon.textContent = isOpen ? 'menu' : 'close';
+        }
+
+        // Micro-interactions for form focus
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // TopAppBar transparency shift on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.remove('bg-surface/10');
+                header.classList.add('bg-surface/90', 'shadow-2xl');
+            } else {
+                header.classList.add('bg-surface/10');
+                header.classList.remove('bg-surface/90', 'shadow-2xl');
+            }
+        });
+    </script>
+
+</body></html>
